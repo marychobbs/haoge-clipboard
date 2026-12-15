@@ -9,7 +9,7 @@ from pathlib import Path
 APP_ID = "PasteMate"
 APP_NAME = "浩哥剪贴板"
 APP_TITLE = "浩哥剪贴板"
-APP_VERSION = "1.2.7"
+APP_VERSION = "1.2.8"
 
 
 def _appdata() -> Path:

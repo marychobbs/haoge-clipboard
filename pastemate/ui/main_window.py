@@ -59,6 +59,8 @@ class MainWindow(QMainWindow):
         self._current: ClipItem | None = None
         self._filter = "all"
         self._pinned = False
+        # 窗口隐藏期间捕获到新记录时置 True，等下次显示再刷新列表（见 showEvent）
+        self._pending_refresh = False
 
         self.setWindowTitle(f"{APP_TITLE} v{APP_VERSION}")
         self.setWindowIcon(app_icon())
@@ -244,6 +246,9 @@ class MainWindow(QMainWindow):
         if added:
             if self.isVisible():
                 self._refresh_list()
+            else:
+                # 隐藏在后台时不重建卡片，只记个标记；下次呼出面板时再刷新
+                self._pending_refresh = True
             self.status.showMessage(f"已捕获：{item.kind_label} · {item.preview[:40]}", 4000)
 
     def paste_now(self, out_dir: str | None = None) -> None:
@@ -607,6 +612,13 @@ class MainWindow(QMainWindow):
         QTimer.singleShot(60, self.search.setFocus)
         if tray is not None and not tray.isVisible():
             pass
+
+    def showEvent(self, event) -> None:  # noqa: N802
+        """每次面板显示时，把后台期间攒下的新记录补进列表。"""
+        super().showEvent(event)
+        if self._pending_refresh:
+            self._pending_refresh = False
+            self._refresh_list()
 
     def _update_hotkey_label(self) -> None:
         """快捷键不再显示在界面里，只更新相关提示。"""

@@ -30,7 +30,8 @@ if (Test-Path $csc) {
 }
 $helperArg = @()
 if ($helperOk) {
-    $helperArg = @("--add-data", "build_assets\PasteMateQuick.exe;.")
+    # spec 会生成到 build\ 目录里，相对路径会以那里为基准，所以这里必须给绝对路径
+    $helperArg = @("--add-data", "$PSScriptRoot\build_assets\PasteMateQuick.exe;.")
     $hkb = [math]::Round((Get-Item "build_assets\PasteMateQuick.exe").Length / 1KB, 1)
     Write-Host "  启动器 $hkb KB，将内嵌到主程序" -ForegroundColor Green
 } else {
@@ -57,7 +58,7 @@ if (Test-Path $outExe) {
     Write-Host "  同名产物已存在，旧文件留档为 $keepName" -ForegroundColor DarkGray
 }
 
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name "$exeName" --icon app.ico `
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name "$exeName" --icon "$PSScriptRoot\app.ico" `
   --specpath build --workpath build\work `
   $helperArg `
   --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets `
@@ -67,7 +68,7 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed --name "$exeName"
   --exclude-module rapidocr --exclude-module rapidocr_onnxruntime --exclude-module onnxruntime `
   --exclude-module cv2 --exclude-module numpy --exclude-module yaml --exclude-module omegaconf `
   --exclude-module shapely --exclude-module pyclipper `
-  main.py
+  "$PSScriptRoot\main.py"
 
 if (Test-Path $outExe) {
     $mb = [math]::Round((Get-Item $outExe).Length / 1MB, 1)
