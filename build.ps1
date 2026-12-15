@@ -28,10 +28,10 @@ if (Test-Path $csc) {
         /r:System.dll /r:System.Core.dll "launcher\QuickSend.cs" | Out-Null
     $helperOk = Test-Path "build_assets\PasteMateQuick.exe"
 }
-$helperArg = @()
+$helperArg = @("--add-data", "$PSScriptRoot\assets\logo.png;assets", "--add-data", "$PSScriptRoot\assets\logo_small.png;assets")
 if ($helperOk) {
     # spec 会生成到 build\ 目录里，相对路径会以那里为基准，所以这里必须给绝对路径
-    $helperArg = @("--add-data", "$PSScriptRoot\build_assets\PasteMateQuick.exe;.")
+    $helperArg += @("--add-data", "$PSScriptRoot\build_assets\PasteMateQuick.exe;.")
     $hkb = [math]::Round((Get-Item "build_assets\PasteMateQuick.exe").Length / 1KB, 1)
     Write-Host "  启动器 $hkb KB，将内嵌到主程序" -ForegroundColor Green
 } else {
