@@ -118,9 +118,16 @@ if ($dirty) {
     git add -A | Out-Null
     git commit -q -m "v$appVer 打包发布" --no-verify | Out-Null
 }
+# 用 gh 的令牌直接推，绕开 Windows 凭据管理器的交互（在后台跑会卡住）
+$tok = ((& $gh auth token 2>$null) | Out-String).Trim()
+$nwo = ((& $gh repo view --json nameWithOwner --jq .nameWithOwner 2>$null) | Out-String).Trim()
 $pushOk = $false
 for ($i = 1; $i -le 3; $i++) {
-    git push origin main 2>&1 | Out-Null
+    if ($tok -and $nwo) {
+        git -c credential.helper= push "https://x-access-token:$tok@github.com/$nwo.git" main 2>&1 | Out-Null
+    } else {
+        git push origin main 2>&1 | Out-Null
+    }
     if ($LASTEXITCODE -eq 0) { $pushOk = $true; break }
     if ($i -lt 3) { Start-Sleep -Seconds 4 }
 }
