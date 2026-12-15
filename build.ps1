@@ -1,5 +1,7 @@
 # 打包成单文件 exe
-# 用法：powershell -ExecutionPolicy Bypass -File build.ps1
+# 用法：pwsh -File build.ps1              打包 + 自动发 GitHub Release
+#       pwsh -File build.ps1 -SkipPublish 只打包，不上传
+param([switch]$SkipPublish)
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -82,4 +84,82 @@ if (Test-Path $outExe) {
 } else {
     Write-Host "打包失败，请检查上方日志" -ForegroundColor Red
     exit 1
+}
+
+# ---- 发布：提交代码 + 推送到 GitHub + 把 exe 挂到 Release ----
+# 任何一步失败都只警告，不影响已经打好的 exe
+if ($SkipPublish) {
+    Write-Host "  已指定 -SkipPublish，跳过发布" -ForegroundColor DarkGray
+    exit 0
+}
+
+Write-Host "== 发布到 GitHub ==" -ForegroundColor Cyan
+
+# 找 gh：先看 PATH，再看固定安装位置
+$gh = $null
+$cmd = Get-Command gh -ErrorAction SilentlyContinue
+if ($cmd) { $gh = $cmd.Source }
+if (-not $gh) {
+    $cand = "C:\Users\$env:USERNAME\Doubao\tools\gh\bin\gh.exe"
+    if (Test-Path $cand) { $gh = $cand }
+}
+if (-not $gh) {
+    Write-Host "  没找到 gh 命令行，跳过发布。exe 已打好，可手动发：
+    gh release create v$appVer `"dist\$exeName.exe`"" -ForegroundColor Yellow
+    exit 0
+}
+
+$env:GIT_TERMINAL_PROMPT = "0"
+
+# 1) 提交并推送源码
+$dirty = git status --porcelain
+if ($dirty) {
+    Write-Host "  提交源码变更…" -ForegroundColor DarkGray
+    git add -A | Out-Null
+    git commit -q -m "v$appVer 打包发布" --no-verify | Out-Null
+}
+$pushOk = $false
+for ($i = 1; $i -le 3; $i++) {
+    git push origin main 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) { $pushOk = $true; break }
+    if ($i -lt 3) { Start-Sleep -Seconds 4 }
+}
+if ($pushOk) {
+    Write-Host "  源码已推送到 origin/main" -ForegroundColor Green
+} else {
+    Write-Host "  源码推送失败（网络原因），Release 继续尝试" -ForegroundColor Yellow
+}
+
+# 2) 上传 exe 到 Release（附件用纯英文名，避免中文被 GitHub 吞掉）
+$tag = "v$appVer"
+$assetName = "haoge-clipboard_${tag}_${appArch}.exe"
+$tmpAsset = Join-Path $env:TEMP $assetName
+Copy-Item -LiteralPath $outExe -Destination $tmpAsset -Force
+
+$hasRelease = $false
+& $gh release view $tag --json tagName 2>$null | Out-Null
+if ($LASTEXITCODE -eq 0) { $hasRelease = $true }
+
+$notes = "Windows $appArch 单文件，绿色免安装，双击即用。"
+$relOk = $false
+for ($i = 1; $i -le 3; $i++) {
+    if ($hasRelease) {
+        & $gh release upload $tag $tmpAsset --clobber 2>&1 | Out-Null
+    } else {
+        & $gh release create $tag --title "v$appVer" --notes $notes $tmpAsset 2>&1 | Out-Null
+    }
+    if ($LASTEXITCODE -eq 0) { $relOk = $true; break }
+    $hasRelease = $true   # 第二次起改用 upload --clobber，避免重复建 tag
+    if ($i -lt 3) { Start-Sleep -Seconds 4 }
+}
+Remove-Item $tmpAsset -Force -ErrorAction SilentlyContinue
+
+if ($relOk) {
+    # 最新一版标为 Latest
+    & $gh release edit $tag --latest 2>&1 | Out-Null
+    Write-Host "  Release 已更新：https://github.com/marychobbs/haoge-clipboard/releases/tag/$tag" -ForegroundColor Green
+} else {
+    Write-Host "  Release 上传失败（网络原因）。稍后可手动重试：" -ForegroundColor Yellow
+    Write-Host "    gh release upload $tag `"dist\$exeName.exe`" --clobber" -ForegroundColor DarkGray
+    exit 0
 }

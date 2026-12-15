@@ -190,8 +190,14 @@ pip install rapidocr onnxruntime
 ## 打包成单文件 exe
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1
+# 打包 + 自动发 GitHub Release
+pwsh -File build.ps1
+
+# 只打包，不上传
+pwsh -File build.ps1 -SkipPublish
 ```
+
+> 必须用 PowerShell 7（`pwsh`）。Windows 自带的 5.1 读这个脚本的中文会乱码报错。
 
 产物在 `dist\浩哥剪贴板_v{版本}_{架构}.exe`，绿色免安装。
 
@@ -199,7 +205,13 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 更新到实际使用位置（`G:\G\工具（G）\工具\自开发软件`）时也只新增、不删除旧版本；要切回旧版，把自启动项和右键菜单指回那个文件名即可（程序启动时会自己把右键菜单改成当前 exe）。
 
-仓库里的 `dist/` 不提交成品 exe（单个 51 MB，会让仓库变重），打包好后用 `gh release create` 挂到 GitHub Releases 上，源码仓库只留代码和文档。
+**自动发布**：打包成功后会依次做三件事——提交并推送源码、把 exe 传到 `v{版本}` 的 Release、把这一版标为 Latest。附件名用英文 `haoge-clipboard_v{版本}_{架构}.exe`（GitHub 会把附件名里的中文吞掉）。任何一步因为网络失败都只警告，打好的 exe 不受影响，可以事后手动补：
+
+```powershell
+gh release upload v1.2.8 "dist\浩哥剪贴板_v1.2.8_x64.exe" --clobber
+```
+
+依赖：`gh` 命令行放在 `C:\Users\<你>\Doubao\tools\gh\bin\gh.exe`，首次用 `gh auth login` 登录一次即可。
 
 ## 目录结构
 
