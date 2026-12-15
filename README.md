@@ -17,7 +17,7 @@
 ├─ app.ico / app.png       图标
 ├─ requirements.txt        依赖
 ├─ run.bat                 源码方式直接运行
-├─ dist/                   各版本成品 exe（历史版本一个都不删）
+├─ dist/                   打包输出目录（成品 exe 不进仓库，发布在 Releases）
 ├─ docs/ui/                主界面、保存框截图
 ├─ docs/settings/          设置窗口各页截图
 ├─ tests/                  常用自检（render_ui / render_settings / smoke_core）
@@ -198,6 +198,8 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 **打包不会覆盖旧文件**：版本号变了就是新文件名，旧版本原样留在 `dist` 里；万一这次版本号没动，脚本会先把同名旧产物改名为 `…_旧_时间戳.exe` 再打包。需要回滚时直接拿对应的旧 exe 用就行。
 
 更新到实际使用位置（`G:\G\工具（G）\工具\自开发软件`）时也只新增、不删除旧版本；要切回旧版，把自启动项和右键菜单指回那个文件名即可（程序启动时会自己把右键菜单改成当前 exe）。
+
+仓库里的 `dist/` 不提交成品 exe（单个 51 MB，会让仓库变重），打包好后用 `gh release create` 挂到 GitHub Releases 上，源码仓库只留代码和文档。
 
 ## 目录结构
 
