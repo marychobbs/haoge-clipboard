@@ -19,6 +19,3 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# 成品 exe 走 Release，不进源码树
-dist/*.exe
-
