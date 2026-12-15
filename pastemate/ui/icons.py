@@ -127,18 +127,38 @@ def app_icon() -> QIcon:
 
 
 def ensure_ico(path: Path) -> bool:
-    """用 Pillow 生成多尺寸 .ico，供打包/快捷方式使用。"""
-    try:
-        from PIL import Image
+    """逐尺寸渲染后手写 ICO 容器。
 
-        png = _paint(256).toImage()
-        png.save(str(path.with_suffix(".png")), "PNG")
-        img = Image.open(str(path.with_suffix(".png")))
-        img.save(
-            str(path),
-            format="ICO",
-            sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
-        )
+    不能用 Pillow 从一张大图缩放出所有尺寸：16/24/32 要用去文字的小图版本，
+    大图缩小后文字会糊成一团。按 Windows Vista+ 支持的 PNG-in-ICO 格式拼装。
+    """
+    try:
+        import struct
+
+        from PySide6.QtCore import QBuffer, QIODevice
+
+        sizes = [16, 24, 32, 48, 64, 128, 256]
+        blobs = []
+        for s in sizes:
+            pm = _paint(s)
+            buf = QBuffer()
+            buf.open(QIODevice.WriteOnly)
+            pm.save(buf, "PNG")
+            blobs.append(bytes(buf.data()))
+            buf.close()
+
+        n = len(sizes)
+        header = struct.pack("<HHH", 0, 1, n)
+        offset = 6 + 16 * n
+        entries = b""
+        for s, blob in zip(sizes, blobs):
+            dim = 0 if s >= 256 else s
+            entries += struct.pack(
+                "<BBBBHHII", dim, dim, 0, 0, 1, 32, len(blob), offset
+            )
+            offset += len(blob)
+
+        path.write_bytes(header + entries + b"".join(blobs))
         return True
     except Exception:
         return False

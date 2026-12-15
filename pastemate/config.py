@@ -9,7 +9,7 @@ from pathlib import Path
 APP_ID = "PasteMate"
 APP_NAME = "浩哥剪贴板"
 APP_TITLE = "浩哥剪贴板"
-APP_VERSION = "1.2.9"
+APP_VERSION = "1.2.11"
 
 
 def _appdata() -> Path:
@@ -156,6 +156,7 @@ DEFAULTS: dict = {
     "win_w": 384,
     "win_h": 648,
     "menu_registered": False,
+    "shortcut_created": False,
     "menu_text_paste": "粘贴为文件",
     "menu_text_quick": "快速粘贴为文件",
     "menu_show_paste": True,

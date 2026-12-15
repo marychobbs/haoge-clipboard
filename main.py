@@ -15,7 +15,7 @@ from PySide6.QtGui import QFont
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from pastemate import theme as theme_mod
+from pastemate import shortcut, theme as theme_mod
 from pastemate import winshell
 from pastemate.config import APP_NAME, APP_TITLE, APP_VERSION, Config
 from pastemate.history import History
@@ -85,6 +85,11 @@ def main() -> int:
     winshell.ensure_helper()
 
     cfg = Config()
+    # 首次运行：在桌面建一个快捷方式（建过就不再管）
+    try:
+        shortcut.ensure_desktop_shortcut(cfg)
+    except Exception:
+        pass
     # 升级前注册的旧菜单（直接启动主程序，慢几秒）自动换成加速写法
     try:
         winshell.refresh_if_stale(cfg)
