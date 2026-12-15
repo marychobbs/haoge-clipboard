@@ -1,0 +1,90 @@
+== 检查依赖 ==
+== 生成图标 ==
+== 编译轻量启动器 ==
+  启动器 5.5 KB，将内嵌到主程序
+== 打包 ==
+296 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+296 INFO: Python: 3.13.16
+428 INFO: Platform: Windows-11-10.0.26100-SP0
+428 INFO: Python environment: C:\Users\ZHONG\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python
+430 INFO: wrote E:\豆包\开发\剪贴板工具\浩哥剪贴板.spec
+434 INFO: Removing temporary files and cleaning cache in C:\Users\ZHONG\AppData\Local\pyinstaller
+508 INFO: Module search paths (PYTHONPATH):
+['E:\\豆包\\开发\\剪贴板工具',
+ 'E:\\豆包\\Doubao\\app\\task-mode-resource\\python-packages',
+ 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User '
+ 'Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python313.zip',
+ 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User '
+ 'Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\DLLs',
+ 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User '
+ 'Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib',
+ 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User '
+ 'Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python',
+ 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User '
+ 'Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages',
+ 'E:\\豆包\\开发\\剪贴板工具']
+1112 INFO: Appending 'datas' from .spec
+1112 INFO: checking Analysis
+1112 INFO: Building Analysis because Analysis-00.toc is non existent
+1112 INFO: Looking for Python shared library...
+1112 INFO: Using Python shared library: C:\Users\ZHONG\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python313.dll
+1112 INFO: Running Analysis Analysis-00.toc
+1112 INFO: Target bytecode optimization level: 0
+1113 INFO: Initializing module dependency graph...
+1114 INFO: Initializing module graph hook caches...
+1136 INFO: Analyzing modules for base_library.zip ...
+3321 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+3987 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+5833 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+7174 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+7809 INFO: Caching module dependency graph...
+7859 INFO: Analyzing E:\豆包\开发\剪贴板工具\main.py
+7889 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+8178 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+8473 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+11811 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+16743 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+39354 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+43621 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+43628 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+43654 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+43805 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+44420 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+44452 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+44726 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+45237 INFO: Processing module hooks (post-graph stage)...
+45675 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+46223 INFO: Performing binary vs. data reclassification (124 entries)
+46293 INFO: Looking for ctypes DLLs
+46304 INFO: Analyzing run-time hooks ...
+46306 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46310 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46314 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+46318 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+46328 INFO: Creating base_library.zip...
+46356 INFO: Looking for dynamic libraries
+46703 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\shiboken6']
+46703 INFO: Extra DLL search directories (PATH): ['C:\\Users\\ZHONG\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\Lib\\site-packages\\PySide6']
+49242 INFO: Warnings written to E:\豆包\开发\剪贴板工具\build\浩哥剪贴板\warn-浩哥剪贴板.txt
+49275 INFO: Graph cross-reference written to E:\豆包\开发\剪贴板工具\build\浩哥剪贴板\xref-浩哥剪贴板.html
+49309 INFO: checking PYZ
+49309 INFO: Building PYZ because PYZ-00.toc is non existent
+49309 INFO: Building PYZ (ZlibArchive) E:\豆包\开发\剪贴板工具\build\浩哥剪贴板\PYZ-00.pyz
+49593 INFO: Building PYZ (ZlibArchive) E:\豆包\开发\剪贴板工具\build\浩哥剪贴板\PYZ-00.pyz completed successfully.
+49608 INFO: checking PKG
+49608 INFO: Building PKG because PKG-00.toc is non existent
+49608 INFO: Building PKG (CArchive) 浩哥剪贴板.pkg
+66075 INFO: Building PKG (CArchive) 浩哥剪贴板.pkg completed successfully.
+66084 INFO: Bootloader C:\Users\ZHONG\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+66084 INFO: checking EXE
+66084 INFO: Building EXE because EXE-00.toc is non existent
+66084 INFO: Building EXE from EXE-00.toc
+66087 INFO: Copying bootloader EXE to E:\豆包\开发\剪贴板工具\dist\浩哥剪贴板.exe
+66136 INFO: Copying icon to EXE
+66151 INFO: Copying 0 resources to EXE
+66151 INFO: Embedding manifest in EXE
+66165 INFO: Appending PKG archive to EXE
+66230 INFO: Fixing EXE headers
+67087 INFO: Building EXE from EXE-00.toc completed successfully.
+67094 INFO: Build complete! The results are available in: E:\豆包\开发\剪贴板工具\dist
+== 完成：dist\浩哥剪贴板.exe (51.7 MB) ==

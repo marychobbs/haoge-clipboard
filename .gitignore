@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 打包中间产物（build.ps1 打包完会自动删）
+build/
+
+# 打包时由 C# 源码编译出来的启动器
+build_assets/PasteMateQuick.exe
+
+# 日志
+*.log
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 成品 exe 走 Release，不进源码树
+dist/*.exe
+
