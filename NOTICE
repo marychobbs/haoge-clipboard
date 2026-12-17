@@ -1,0 +1,78 @@
+浩哥剪贴板 (Haoge Clipboard) — 第三方组件声明
+Third-Party Notices
+==================================================
+
+本软件由 Python 编写，使用 PyInstaller 打包为单文件可执行程序，运行与分发
+过程中包含下列第三方组件。各组件的著作权归其各自作者所有，并适用其各自的
+授权条款。本文件仅为声明与索引，不改变上述条款。
+
+--------------------------------------------------
+1. PySide6 / Qt for Python（运行时依赖，已打包进 exe）
+--------------------------------------------------
+组件：PySide6、shiboken6
+版权：Copyright (C) The Qt Company Ltd. and contributors
+授权：GNU Lesser General Public License v3 (LGPL-3.0)
+
+说明：
+  - 本软件以动态链接方式使用 PySide6（打包后为独立的 .pyd/.dll 模块，
+    未做静态链接、未修改其源代码）。
+  - 依据 LGPL-3.0，你（使用者）有权获取 PySide6 的源代码，并有权用自行
+    修改后的版本替换本软件所使用的 PySide6 库。
+  - PySide6 源代码获取方式：
+      https://code.qt.io/cgit/pyside/pyside-setup.git/
+      https://pypi.org/project/PySide6/
+  - LGPL-3.0 全文：
+      https://www.gnu.org/licenses/lgpl-3.0.txt
+      https://www.gnu.org/licenses/gpl-3.0.txt
+  - Qt 官方授权说明（含商业授权选项）：
+      https://www.qt.io/licensing/
+
+--------------------------------------------------
+2. Qt 库（随 PySide6 分发）
+--------------------------------------------------
+组件：Qt 6（Core、Gui、Widgets 等模块）
+版权：Copyright (C) The Qt Company Ltd.
+授权：LGPL-3.0（部分模块适用 GPL-3.0 或商业授权）
+源码：https://code.qt.io/
+
+--------------------------------------------------
+3. Python 运行时（随 PyInstaller 打包）
+--------------------------------------------------
+组件：CPython
+版权：Copyright (C) Python Software Foundation
+授权：PSF License Agreement
+许可全文：https://docs.python.org/3/license.html
+
+--------------------------------------------------
+4. Pillow（仅开发脚本使用，未打包进 exe）
+--------------------------------------------------
+组件：Pillow
+版权：Copyright (c) 2010-2026 by Jeffrey A. Clark and contributors
+授权：MIT-CMU License
+许可全文：https://python-pillow.org/
+
+--------------------------------------------------
+5. PyInstaller（构建工具，其引导代码随 exe 分发）
+--------------------------------------------------
+组件：PyInstaller bootloader
+版权：Copyright (c) 2010-2026, PyInstaller Development Team
+授权：GNU GPL v2.0 with a special exception（允许以本方式打包并分发
+      专有程序，无需开源被打包的程序）
+许可全文：https://pyinstaller.org/en/stable/license.html
+
+--------------------------------------------------
+6. .NET Framework（PasteMateQuick 轻量启动器）
+--------------------------------------------------
+组件：.NET Framework（通过系统自带 csc.exe 编译）
+版权：Copyright (C) Microsoft Corporation
+授权：随 Windows 操作系统提供，启动器自身源代码为本项目原创。
+
+--------------------------------------------------
+7. 字体（仅用于生成图标图片）
+--------------------------------------------------
+生成程序图标时使用了系统字体「微软雅黑」(Microsoft YaHei) 渲染文字，
+该字体版权归 Microsoft Corporation / 方正电子所有。字体仅被渲染为图片
+像素，未随软件分发字体文件本身。
+
+==================================================
+本项目的自有代码、图标与文档版权归 ZHONG（浩哥）所有，详见 LICENSE 文件。
