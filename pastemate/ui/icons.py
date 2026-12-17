@@ -21,8 +21,8 @@ from PySide6.QtGui import (
 
 _LOGO: QPixmap | None = None
 _LOGO_SMALL: QPixmap | None = None
-# 32 及以下用去掉文字的版本：完整 logo 底部的字缩到这么小会糊成一团
-_SMALL_MAX = 40
+# 64 及以下用去掉文字的版本：完整 logo 底部的字缩到这么小会糊成一团
+_SMALL_MAX = 64
 
 
 def _root_dir() -> Path:
