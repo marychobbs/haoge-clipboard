@@ -27,11 +27,12 @@ from PySide6.QtWidgets import (
 from .. import naming, ocr, saver
 from .. import config as config_mod
 from .. import theme as theme_mod
-from ..clipboard import ClipItem, read_clipboard
+from ..clipboard import ClipItem, make_digest, read_clipboard
 from ..config import APP_NAME, APP_TITLE, APP_VERSION
 from ..dragout import materialize  # noqa: F401  （保留旧导出路径，供外部脚本使用）
 from ..history import History
 from .clip_list import ClipList
+from .generator_panel import GeneratorPanel
 from .icons import app_icon
 from .line_icons import line_icon
 from .save_dialog import SaveDialog
@@ -102,9 +103,10 @@ class MainWindow(QMainWindow):
 
         self.btn_pin = self._tool(self, "pin", "窗口置顶", c["muted"], self._toggle_pin)
         self.btn_pin.setCheckable(True)
+        self.btn_gen = self._tool(self, "wand", "生成器（UUID / 密码）", c["muted"], self.open_generator)
         self.btn_more = self._tool(self, "more", "更多操作", c["muted"], self._show_more_menu)
         self.btn_gear = self._tool(self, "gear", "设置", c["muted"], self.open_settings)
-        for b in (self.btn_pin, self.btn_more, self.btn_gear):
+        for b in (self.btn_pin, self.btn_gen, self.btn_more, self.btn_gear):
             top.addWidget(b)
         lay.addLayout(top)
 
@@ -141,19 +143,6 @@ class MainWindow(QMainWindow):
         self.lbl_empty.hide()
         lay.addWidget(self.lbl_empty, 1)
 
-        # ---- 底部操作 ----
-        bottom = QHBoxLayout()
-        bottom.setSpacing(6)
-        self.btn_paste = QPushButton("粘贴为文件")
-        self.btn_paste.setObjectName("Primary")
-        self.btn_paste.clicked.connect(lambda: self.paste_now())
-        self.btn_quick = QPushButton("快速保存")
-        self.btn_quick.setToolTip("不弹窗，直接按模板命名存到上次的目录")
-        self.btn_quick.clicked.connect(lambda: self.quick_save_to(None, notify=True))
-        bottom.addWidget(self.btn_paste, 3)
-        bottom.addWidget(self.btn_quick, 2)
-        lay.addLayout(bottom)
-
         self.status = self.statusBar()
         self.status.setSizeGripEnabled(False)
         self.status.showMessage("就绪 · 右键菜单可在「设置」里添加")
@@ -174,6 +163,7 @@ class MainWindow(QMainWindow):
         """主题切换后重刷顶部按钮图标颜色。"""
         c = theme_mod.palette()
         self.btn_pin.setIcon(line_icon("pin", c["accent"] if self._pinned else c["muted"], size=17))
+        self.btn_gen.setIcon(line_icon("wand", c["muted"], size=17))
         self.btn_more.setIcon(line_icon("more", c["muted"], size=17))
         self.btn_gear.setIcon(line_icon("gear", c["muted"], size=17))
 
@@ -217,8 +207,7 @@ class MainWindow(QMainWindow):
         self._enable_actions(item is not None)
 
     def _enable_actions(self, on: bool) -> None:
-        self.btn_paste.setEnabled(True)  # 始终可用：直接抓当前剪贴板
-        self.btn_quick.setEnabled(True)
+        pass
 
     def _set_filter(self, key: str) -> None:
         self._filter = key
@@ -388,6 +377,54 @@ class MainWindow(QMainWindow):
         self.history.remove(item)
         self._refresh_list()
 
+    # ---------------- 生成器 ----------------
+    def open_generator(self) -> None:
+        """打开生成器面板：单例，已开则切前台，再按一次收起（不重复弹窗）。"""
+        panel = getattr(self, "_gen_panel", None)
+        if panel is not None:
+            try:
+                _ = panel.isVisible()  # 探测是否已被销毁
+            except RuntimeError:
+                panel = None
+        if panel is None:
+            # 不传 parent：面板作为独立顶层窗口浮动，不依附主窗口叠放
+            panel = GeneratorPanel(self.cfg, self._add_generated, None)
+            self._gen_panel = panel
+            self._gen_shown = True
+            panel.on_closed = self._on_gen_closed
+            panel.destroyed.connect(self._on_gen_destroyed)
+            panel.show()
+            panel.raise_()
+            panel.activateWindow()
+            return
+        # 复用已有实例：按标记切换显示 / 收起
+        if getattr(self, "_gen_shown", False):
+            self._gen_shown = False
+            panel.hide()
+        else:
+            self._gen_shown = True
+            panel.show()
+            panel.raise_()
+            panel.activateWindow()
+
+    def _on_gen_closed(self) -> None:
+        self._gen_shown = False
+
+    def _on_gen_destroyed(self) -> None:
+        self._gen_panel = None
+        self._gen_shown = False
+
+    def _add_generated(self, text: str, label: str) -> None:
+        """把生成结果作为一条文本记录加入历史。"""
+        text = (text or "").strip()
+        if not text:
+            return
+        item = ClipItem(kind="text", text=text, digest=make_digest("text", text))
+        item.ext, item.label = "txt", label
+        self.history.add(item)
+        if self.isVisible():
+            self._refresh_list()
+
     def _ocr_current(self) -> None:
         item = self._current
         if not item or item.image is None:
@@ -442,6 +479,9 @@ class MainWindow(QMainWindow):
 
         act_open = menu.addAction("打开保存目录")
         act_open.triggered.connect(self._open_last_dir)
+
+        act_gen = menu.addAction("生成器（UUID / 密码）")
+        act_gen.triggered.connect(self.open_generator)
 
         ocr_act = menu.addAction("识别选中图片的文字")
         ocr_act.triggered.connect(self._ocr_current)
@@ -592,6 +632,17 @@ class MainWindow(QMainWindow):
                 self.hotkey_show.close()
         except Exception:
             pass
+        try:
+            if getattr(self, "hotkey_gen", None):
+                self.hotkey_gen.close()
+        except Exception:
+            pass
+        try:
+            panel = getattr(self, "_gen_panel", None)
+            if panel is not None:
+                panel.close()
+        except Exception:
+            pass
         tray = getattr(self, "tray", None)
         if tray is not None:
             tray.hide()
@@ -626,10 +677,6 @@ class MainWindow(QMainWindow):
         self.btn_more.setToolTip(
             f"更多操作（呼出快捷键 {hk}）" if hk else "更多操作（呼出快捷键已关闭）"
         )
-        if self.cfg.get("hotkey_enabled") and self.hotkey and self.hotkey.current:
-            self.btn_paste.setToolTip(f"对当前剪贴板弹出保存对话框（{self.hotkey.current}）")
-        else:
-            self.btn_paste.setToolTip("对当前剪贴板弹出保存对话框")
 
     def _remember_size(self) -> None:
         try:

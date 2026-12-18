@@ -1,7 +1,23 @@
-# 浩哥剪贴板
+<div align="center">
 
-把剪贴板里的任何内容（文字、代码、截图、网页、文件）一键变成文件。
-对标 [PasteEx](https://github.com/huiyadanli/PasteEx) 重写，但用了现代界面、剪贴板历史和离线 OCR。
+# 浩哥剪贴板 · PasteMate
+
+### 一键把剪贴板里的内容变成文件，还带历史、搜索和离线 OCR
+
+**Copy anything, save as a file — clipboard history, search and offline OCR built in.**
+
+把剪贴板里的文字、代码、截图、网页、文件一键存成文件；对标 [PasteEx](https://github.com/huiyadanli/PasteEx) 重写，配现代界面、剪贴板历史和离线 OCR，单文件绿色免安装。
+
+![版本](https://img.shields.io/badge/版本-v1.3.0-blue)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
+![位数](https://img.shields.io/badge/x64-64--bit-2F6BFF)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB)
+![Qt](https://img.shields.io/badge/PySide6-6.12-4C86FF)
+![License](https://img.shields.io/badge/许可-个人所有-E5484D)
+
+[📥 下载 Download](#打包成单文件-exe) · [🖼 截图 Screenshots](#界面) · [📖 使用说明](#快速开始) · [🧩 生成器 UUID/密码](docs/ui/generator_uuid.png) · [⚙️ 设置](docs/settings/settings_general.png)
+
+</div>
 
 ![主界面](docs/ui/ui_light.png)
 
@@ -46,9 +62,15 @@
 
 ## 快速开始
 
+项目自带 `.venv`（Python 3.13 + PySide6 6.12 + PyInstaller）：
+
 ```powershell
-pip install PySide6
-python main.py
+# 首次：创建虚拟环境并装依赖（已有 .venv 可跳过）
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 源码运行
+.venv\Scripts\python.exe main.py
 ```
 
 首次启动会问要不要加右键菜单（只写当前用户注册表，不需要管理员）。
@@ -110,8 +132,17 @@ python main.py
 | --- | --- | --- |
 | `Ctrl+Alt+X` | 对当前剪贴板弹出保存对话框 | 设置 → 保存对话框快捷键 |
 | `Ctrl+Alt+V` | 唤出 / 收起剪贴板面板（窗口在前台时按下会收起） | 设置 → 呼出面板快捷键 |
+| `Ctrl+Alt+G` | 打开生成器（UUID / 密码）面板 | 设置 → 生成器快捷键 |
 
-两个键各管一件事、互不影响；都能单独关闭，也能点 ⋯ →「快捷键呼出面板」临时开关（把鼠标停在 ⋯ 上也能看到当前呼出键）。若某个组合被别的软件占用，注册会失败并在底部提示，换一个即可。
+三个键各管一件事、互不影响；都能单独关闭，也能点 ⋯ →「快捷键呼出面板」临时开关（把鼠标停在 ⋯ 上也能看到当前呼出键）。若某个组合被别的软件占用，注册会失败并在底部提示，换一个即可。
+
+### 生成器（UUID / 密码）
+
+顶部 ✨ 按钮、⋯ 菜单、托盘菜单或 `Ctrl+Alt+G` 打开生成器面板，双标签切换：
+
+- **UUID**：v4 随机 / v1 时间+MAC / v3 / v5 名称哈希；批量 1–100；大小写、横线、`{}`/`()` 包裹、C# Guid / 字节数组 / 十六进制；贴入可解析校验版本与格式，v1 反解生成时间；支持格式互转、批量导出 txt。
+- **密码**：长度 4–64，大小写 / 数字 / 符号勾选，排除易混字符，必含数字 / 符号；可读密码、PIN 码；强度四档评估；默认打码、眼睛临时预览。随机源用 `secrets` 密码学随机，纯本地不联网，不做密码保管。
+- 生成结果默认加入剪贴板历史，复用复制 / 收藏 / 删除 / 搜索；密码条目在历史里打码显示。面板参数和上次标签页记到配置，下次打开保持。
 
 ## 界面
 
@@ -137,6 +168,10 @@ python main.py
 | 选中图片条目（深色） | 保存对话框 | 设置 |
 | --- | --- | --- |
 | ![](docs/ui/ui_dark_image.png) | ![](docs/ui/dialog_save.png) | ![](docs/settings/settings_general.png) |
+
+| 生成器 · UUID | 生成器 · 密码 |
+| --- | --- |
+| ![](docs/ui/generator_uuid.png) | ![](docs/ui/generator_pwd.png) |
 
 ## 数据目录（可自定义）
 

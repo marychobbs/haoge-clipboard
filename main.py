@@ -107,6 +107,8 @@ def main() -> int:
     win.hotkey = hotkey
     hotkey_show = Hotkey(app, lambda: win.toggle_window(), hotkey_id=0xBFEE)
     win.hotkey_show = hotkey_show
+    hotkey_gen = Hotkey(app, lambda: win.open_generator(), hotkey_id=0xBFF0)
+    win.hotkey_gen = hotkey_gen
 
     def apply_hotkeys() -> None:
         """按配置注册/更新两个快捷键：①保存对话框 ②呼出面板。"""
@@ -124,6 +126,13 @@ def main() -> int:
                 )
         else:
             hotkey_show.unregister()
+        if cfg.get("gen_hotkey_enabled"):
+            if not hotkey_gen.register(str(cfg.get("gen_hotkey"))):
+                win.status.showMessage(
+                    f"生成器快捷键 {cfg.get('gen_hotkey')} 注册失败（可能被其他程序占用），可在设置里换一个", 8000
+                )
+        else:
+            hotkey_gen.unregister()
         win._update_hotkey_label()
 
     win.apply_hotkeys = apply_hotkeys

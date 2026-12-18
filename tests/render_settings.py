@@ -16,7 +16,7 @@ os.environ["LOCALAPPDATA"] = str(TMP / "local")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QFontDatabase
 from PySide6.QtWidgets import QApplication
 
 from pastemate import theme as theme_mod
@@ -27,6 +27,8 @@ OUT = ROOT / "docs" / "settings"
 OUT.mkdir(parents=True, exist_ok=True)
 
 app = QApplication(sys.argv)
+for _f in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf"):
+    QFontDatabase().addApplicationFont(_f)
 app.setFont(QFont("Microsoft YaHei UI", 9))
 
 cfg = Config()
@@ -37,7 +39,8 @@ dlg.resize(760, 620)
 dlg.show()
 app.processEvents()
 
-names = ["general", "save", "hotkey", "menu", "monitor", "data"]
+# 导航顺序：常规 / 保存与命名 / 快捷键 / 右键菜单 / 监听模式 / 生成器 / 数据目录
+names = ["general", "save", "hotkey", "menu", "monitor", "generator", "data"]
 for i, name in enumerate(names):
     dlg.nav.setCurrentRow(i)
     app.processEvents()

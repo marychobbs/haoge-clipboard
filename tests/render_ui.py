@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from PySide6.QtCore import Qt, QSize, QRect
 from PySide6.QtGui import QColor, QFont, QImage, QPainter, QLinearGradient, QBrush
+from PySide6.QtGui import QFontDatabase
 from PySide6.QtWidgets import QApplication
 
 from pastemate.config import Config
@@ -33,6 +34,9 @@ OUT = ROOT / "docs" / "ui"
 OUT.mkdir(parents=True, exist_ok=True)
 
 app = QApplication(sys.argv)
+# 离屏环境默认不加载系统字体目录，手动注册中文字体，避免渲染成方框
+for _f in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf"):
+    QFontDatabase().addApplicationFont(_f)
 app.setFont(QFont("Microsoft YaHei UI", 9))
 
 

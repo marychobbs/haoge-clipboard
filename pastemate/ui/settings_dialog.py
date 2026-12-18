@@ -292,9 +292,24 @@ class SettingsDialog(QDialog):
         show_wrap.setLayout(show_row)
         form3.addRow("呼出面板", show_wrap)
 
+        gen_row = QHBoxLayout()
+        gen_row.setSpacing(8)
+        self.ed_gen_hotkey = HotkeyEdit(str(cfg.get("gen_hotkey")))
+        self.ed_gen_hotkey.setFixedWidth(190)
+        self.ed_gen_hotkey.setPlaceholderText("按下组合键，例如 Ctrl+Alt+G")
+        self.chk_gen_hotkey = QCheckBox("启用")
+        self.chk_gen_hotkey.setChecked(bool(cfg.get("gen_hotkey_enabled", True)))
+        gen_row.addWidget(self.ed_gen_hotkey)
+        gen_row.addWidget(self.chk_gen_hotkey)
+        gen_row.addStretch(1)
+        gen_wrap = QWidget()
+        gen_wrap.setLayout(gen_row)
+        form3.addRow("生成器", gen_wrap)
+
         hk_hint = QLabel(
             "「保存对话框」按下后弹窗，让你选目录和文件名。\n"
-            "「呼出面板」按下后唤出/收起剪贴板面板，再按一次收起。"
+            "「呼出面板」按下后唤出/收起剪贴板面板，再按一次收起。\n"
+            "「生成器」按下后直接打开 UUID / 密码生成器面板。"
         )
         hk_hint.setObjectName("Muted")
         hk_hint.setWordWrap(True)
@@ -390,7 +405,65 @@ class SettingsDialog(QDialog):
         form5.addRow("", mon_hint)
         v5.addStretch(1)
 
-        # ==== 6. 数据目录 ====
+        # ==== 6. 生成器 ====
+        vgen, formgen = self._add_page(
+            "生成器", "UUID / 密码生成的默认参数，面板里随时可以再改。"
+        )
+
+        self.cbo_gen_tab = QComboBox()
+        self.cbo_gen_tab.addItem("UUID", "uuid")
+        self.cbo_gen_tab.addItem("密码", "pwd")
+        self.cbo_gen_tab.setCurrentIndex(1 if str(cfg.get("gen_tab")) == "pwd" else 0)
+        formgen.addRow("默认打开", self.cbo_gen_tab)
+
+        self.cbo_uuid_ver = QComboBox()
+        for vk, vn in (("v4", "v4 随机"), ("v1", "v1 时间+MAC"), ("v3", "v3 名称哈希"), ("v5", "v5 名称哈希")):
+            self.cbo_uuid_ver.addItem(vn, vk)
+        self.cbo_uuid_ver.setCurrentIndex(max(0, self.cbo_uuid_ver.findData(str(cfg.get("uuid_version", "v4")))))
+        formgen.addRow("UUID 版本", self.cbo_uuid_ver)
+
+        self.spin_uuid_count = QSpinBox()
+        self.spin_uuid_count.setRange(1, 100)
+        self.spin_uuid_count.setValue(int(cfg.get("uuid_count", 1)))
+        formgen.addRow("UUID 数量", self.spin_uuid_count)
+
+        self.spin_pwd_len = QSpinBox()
+        self.spin_pwd_len.setRange(4, 64)
+        self.spin_pwd_len.setValue(int(cfg.get("pwd_length", 16)))
+        formgen.addRow("密码长度", self.spin_pwd_len)
+
+        self.spin_pwd_count = QSpinBox()
+        self.spin_pwd_count.setRange(1, 20)
+        self.spin_pwd_count.setValue(int(cfg.get("pwd_count", 1)))
+        formgen.addRow("密码数量", self.spin_pwd_count)
+
+        pwd_char_row = QHBoxLayout()
+        self.chk_pwd_upper = QCheckBox("大写")
+        self.chk_pwd_lower = QCheckBox("小写")
+        self.chk_pwd_digits = QCheckBox("数字")
+        self.chk_pwd_symbols = QCheckBox("符号")
+        self.chk_pwd_upper.setChecked(bool(cfg.get("pwd_upper", True)))
+        self.chk_pwd_lower.setChecked(bool(cfg.get("pwd_lower", True)))
+        self.chk_pwd_digits.setChecked(bool(cfg.get("pwd_digits", True)))
+        self.chk_pwd_symbols.setChecked(bool(cfg.get("pwd_symbols", True)))
+        for c in (self.chk_pwd_upper, self.chk_pwd_lower, self.chk_pwd_digits, self.chk_pwd_symbols):
+            pwd_char_row.addWidget(c)
+        pwd_char_row.addStretch(1)
+        pwd_char_wrap = QWidget()
+        pwd_char_wrap.setLayout(pwd_char_row)
+        formgen.addRow("密码字符集", pwd_char_wrap)
+
+        self.chk_pwd_similar = QCheckBox("排除易混字符 0O1lI")
+        self.chk_pwd_similar.setChecked(bool(cfg.get("pwd_exclude_similar", False)))
+        formgen.addRow("易混字符", self.chk_pwd_similar)
+
+        gen_hint = QLabel("生成结果默认加入剪贴板历史；密码条目在历史里默认打码显示。")
+        gen_hint.setObjectName("Muted")
+        gen_hint.setWordWrap(True)
+        formgen.addRow("", gen_hint)
+        vgen.addStretch(1)
+
+        # ==== 7. 数据目录 ====
         v6, form6 = self._add_page(
             "数据目录", "设置、剪贴板历史和收藏都放在这里，换台机器时把整个文件夹拷走就行。"
         )
@@ -522,12 +595,22 @@ class SettingsDialog(QDialog):
     def _save(self) -> None:
         theme_map = {0: "auto", 1: "light", 2: "dark"}
         show_hk = self.ed_show_hotkey.text().strip()
+        gen_hk = self.ed_gen_hotkey.text().strip()
         if show_hk.endswith("+..."):
             QMessageBox.information(self, "快捷键不完整", "呼出快捷键需要包含一个普通按键，例如 Ctrl+Alt+V。")
             return
-        if show_hk and self.chk_show_hotkey.isChecked() and show_hk == self.ed_hotkey.text().strip():
+        if gen_hk.endswith("+..."):
+            QMessageBox.information(self, "快捷键不完整", "生成器快捷键需要包含一个普通按键，例如 Ctrl+Alt+G。")
+            return
+        saved_hk = self.ed_hotkey.text().strip()
+        if show_hk and self.chk_show_hotkey.isChecked() and show_hk == saved_hk:
             QMessageBox.information(
                 self, "快捷键重复", "呼出快捷键和保存对话框快捷键不能相同，请换一个组合。"
+            )
+            return
+        if gen_hk and self.chk_gen_hotkey.isChecked() and gen_hk in (saved_hk, show_hk):
+            QMessageBox.information(
+                self, "快捷键重复", "生成器快捷键和其它快捷键不能相同，请换一个组合。"
             )
             return
         self.cfg.update(
@@ -548,6 +631,18 @@ class SettingsDialog(QDialog):
                 "history_limit": self.spin_hist.value(),
                 "hide_tray_icon": self.chk_hide_tray.isChecked(),
                 "user_rules": self._text_to_rules(),
+                "gen_hotkey": gen_hk or "Ctrl+Alt+G",
+                "gen_hotkey_enabled": self.chk_gen_hotkey.isChecked(),
+                "gen_tab": self.cbo_gen_tab.currentData(),
+                "uuid_version": self.cbo_uuid_ver.currentData(),
+                "uuid_count": self.spin_uuid_count.value(),
+                "pwd_length": self.spin_pwd_len.value(),
+                "pwd_count": self.spin_pwd_count.value(),
+                "pwd_upper": self.chk_pwd_upper.isChecked(),
+                "pwd_lower": self.chk_pwd_lower.isChecked(),
+                "pwd_digits": self.chk_pwd_digits.isChecked(),
+                "pwd_symbols": self.chk_pwd_symbols.isChecked(),
+                "pwd_exclude_similar": self.chk_pwd_similar.isChecked(),
             }
         )
         self._sync_menu_cfg()

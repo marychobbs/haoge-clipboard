@@ -9,7 +9,7 @@ from pathlib import Path
 APP_ID = "PasteMate"
 APP_NAME = "浩哥剪贴板"
 APP_TITLE = "浩哥剪贴板"
-APP_VERSION = "1.2.13"
+APP_VERSION = "1.3.0"
 
 
 def _appdata() -> Path:
@@ -162,6 +162,25 @@ DEFAULTS: dict = {
     "menu_show_paste": True,
     "menu_show_quick": True,
     "prefer_image": True,
+
+    # ---- 生成器 ----
+    "gen_tab": "uuid",
+    "gen_hotkey": "Ctrl+Alt+G",
+    "gen_hotkey_enabled": True,
+    "uuid_version": "v4",
+    "uuid_count": 1,
+    "uuid_case": "lower",
+    "uuid_dashes": True,
+    "uuid_wrap": "none",
+    "pwd_length": 16,
+    "pwd_upper": True,
+    "pwd_lower": True,
+    "pwd_digits": True,
+    "pwd_symbols": True,
+    "pwd_exclude_similar": False,
+    "pwd_need_digit": False,
+    "pwd_need_symbol": False,
+    "pwd_count": 1,
     "user_rules": [
         {"pattern": r"^\s*--\s*$", "ext": "sql", "label": "SQL 注释开头"},
     ],

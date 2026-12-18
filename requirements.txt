@@ -1,4 +1,10 @@
-PySide6>=6.5
-# 可选：离线 OCR（装了解锁“OCR 识别”按钮）
+# 运行界面
+PySide6==6.12.1
+
+# 打包单文件 exe
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+
+# 可选：离线 OCR（装了解锁“OCR 识别”按钮，纯本地不联网）
 # rapidocr
 # onnxruntime

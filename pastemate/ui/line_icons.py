@@ -90,6 +90,18 @@ def _path(name: str) -> QPainterPath:
         p.lineTo(s * 0.82, s * 0.76)
         p.lineTo(s * 0.18, s * 0.76)
         p.closeSubpath()
+    elif name == "wand":
+        # 魔法棒 + 星点
+        p.moveTo(s * 0.24, s * 0.78)
+        p.lineTo(s * 0.66, s * 0.36)
+        p.moveTo(s * 0.70, s * 0.20)
+        p.lineTo(s * 0.70, s * 0.32)
+        p.moveTo(s * 0.64, s * 0.26)
+        p.lineTo(s * 0.76, s * 0.26)
+        p.moveTo(s * 0.30, s * 0.26)
+        p.lineTo(s * 0.30, s * 0.36)
+        p.moveTo(s * 0.25, s * 0.31)
+        p.lineTo(s * 0.35, s * 0.31)
     return p
 
 

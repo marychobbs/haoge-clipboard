@@ -10,6 +10,11 @@ build/
 
 # 打包时由 C# 源码编译出来的启动器
 build_assets/PasteMateQuick.exe
+build_assets/*.TMP
+
+# 打包期辅助文件（仅 build.ps1 调用，不进最终 exe，也不提交源码）
+_build_bootstrap.py
+_pyi_entry.py
 
 # 日志
 *.log

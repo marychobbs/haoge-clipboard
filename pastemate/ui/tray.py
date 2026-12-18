@@ -27,6 +27,10 @@ class Tray(QSystemTrayIcon):
         self.act_quick.triggered.connect(lambda: self.window.quick_save_to(None, notify=True))
         menu.addAction(self.act_quick)
 
+        self.act_gen = QAction("生成器（UUID / 密码）", menu)
+        self.act_gen.triggered.connect(self.window.open_generator)
+        menu.addAction(self.act_gen)
+
         menu.addSeparator()
 
         self.act_monitor = QAction("监听模式（自动保存）", menu)
