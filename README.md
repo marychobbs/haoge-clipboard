@@ -15,7 +15,7 @@
 ![Qt](https://img.shields.io/badge/PySide6-6.12-4C86FF)
 ![License](https://img.shields.io/badge/许可-个人所有-E5484D)
 
-[📥 下载 Download](#打包成单文件-exe) · [🖼 截图 Screenshots](#界面) · [📖 使用说明](#快速开始) · [🧩 生成器 UUID/密码](docs/ui/generator_uuid.png) · [⚙️ 设置](docs/settings/settings_general.png)
+[📥 下载 Download](#打包成单文件-exe) · [🖼 截图 Screenshots](#界面) · [📖 使用说明](#快速开始) · [🧩 生成器 UUID/密码](docs/ui/generator_uuid.png) · [⚙️ 设置](docs/settings/settings_general.png) · [📝 更新日志](CHANGELOG.md)
 
 </div>
 
@@ -295,6 +295,10 @@ gh release upload v1.2.8 "dist\浩哥剪贴板_v1.2.8_x64.exe" --clobber
 本项目（源代码、图标、界面、文档）版权归作者 ZHONG（浩哥）个人所有，保留所有权利。
 个人可免费下载、安装、原样转发使用；未经许可不得修改后再分发、去除版权声明或商业利用。
 完整条款见 [LICENSE](LICENSE)。
+
+## 更新日志
+
+各版本变更详见 [CHANGELOG.md](CHANGELOG.md)。
 
 本软件打包了 PySide6（LGPL-3.0）等第三方组件，其授权条款与源码获取方式见 [NOTICE](NOTICE)。
 
