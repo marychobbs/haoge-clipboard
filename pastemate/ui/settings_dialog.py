@@ -207,6 +207,22 @@ class SettingsDialog(QDialog):
         start_wrap = QWidget()
         start_wrap.setLayout(start_row)
         form.addRow("开机自动启动", start_wrap)
+
+        v1.addSpacing(16)
+        exit_row = QHBoxLayout()
+        exit_row.setSpacing(10)
+        self.btn_exit = QPushButton("退出程序")
+        self.btn_exit.setObjectName("DangerSolid")
+        self.btn_exit.setMinimumHeight(34)
+        self.btn_exit.clicked.connect(self._confirm_quit)
+        exit_row.addWidget(self.btn_exit)
+        exit_hint = QLabel("退出后快捷键、托盘与后台监听一并关闭；要再使用需重新启动。")
+        exit_hint.setObjectName("Muted")
+        exit_hint.setWordWrap(True)
+        exit_row.addWidget(exit_hint, 1)
+        exit_wrap = QWidget()
+        exit_wrap.setLayout(exit_row)
+        v1.addWidget(exit_wrap)
         v1.addStretch(1)
 
         # ==== 2. 保存与命名 ====
@@ -591,6 +607,26 @@ class SettingsDialog(QDialog):
             else:
                 self.cfg.set("autostart", True)
         self._refresh_integration_buttons()
+
+    def _confirm_quit(self) -> None:
+        ans = QMessageBox.question(
+            self,
+            "退出程序",
+            "确定要退出程序吗？\n退出后快捷键、托盘图标与后台监听都会停止。",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No,
+        )
+        if ans != QMessageBox.Yes:
+            return
+        # 先关掉设置窗，再交给主窗口走统一的退出清理（热键 / 托盘 / 面板 / 历史）
+        self.close()
+        parent = self.parent()
+        if parent is not None and hasattr(parent, "quit_app"):
+            parent.quit_app()
+        else:
+            from PySide6.QtWidgets import QApplication
+
+            QApplication.quit()
 
     def _save(self) -> None:
         theme_map = {0: "auto", 1: "light", 2: "dark"}

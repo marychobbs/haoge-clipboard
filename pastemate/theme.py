@@ -16,6 +16,8 @@ LIGHT = {
     "accent_hover": "#1F58E6",
     "accent_text": "#FFFFFF",
     "danger": "#E5484D",
+    "danger_hover": "#D63A3F",
+    "danger_pressed": "#C23338",
 }
 
 DARK = {
@@ -29,6 +31,8 @@ DARK = {
     "accent_hover": "#6599FF",
     "accent_text": "#0B1020",
     "danger": "#FF6369",
+    "danger_hover": "#FF7B80",
+    "danger_pressed": "#F05358",
 }
 
 _current = "light"
@@ -172,6 +176,14 @@ QPushButton#Primary {{
 }}
 QPushButton#Primary:hover {{ background: {c['accent_hover']}; border-color: {c['accent_hover']}; }}
 QPushButton#Danger {{ color: {c['danger']}; }}
+
+/* 红色实心高亮按钮（危险操作） */
+QPushButton#DangerSolid {{
+    background: {c['danger']}; color: #FFFFFF;
+    border: 1px solid {c['danger']}; font-weight: 600;
+}}
+QPushButton#DangerSolid:hover {{ background: {c['danger_hover']}; border-color: {c['danger_hover']}; }}
+QPushButton#DangerSolid:pressed {{ background: {c['danger_pressed']}; border-color: {c['danger_pressed']}; }}
 QPushButton#Link {{ background: transparent; border: none; color: {c['accent']}; padding: 4px 6px; }}
 
 QLineEdit, QComboBox, QSpinBox, QPlainTextEdit, QTextEdit, QListWidget, QScrollArea {{
