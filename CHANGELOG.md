@@ -2,6 +2,11 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.1] — 2026-12-20
+
+### ✨ 新增
+- 设置「常规」页底部新增红色高亮「退出程序」按钮，点击先弹确认框，确认后完全退出程序（注销全部热键、隐藏托盘、关闭后台监听与生成器面板）。
+
 ## [1.3.0] — 2026-12-18
 
 ### ✨ 新增
@@ -57,6 +62,7 @@
 - 设置窗口按分类重做；打包脚本支持一键发布（自动提交推送并上传 Release）。
 - 成品 exe 走 Releases 附件，仓库只保留源码与文档。
 
+[1.3.1]: https://github.com/marychobbs/haoge-clipboard/releases/tag/v1.3.1
 [1.3.0]: https://github.com/marychobbs/haoge-clipboard/releases/tag/v1.3.0
 [1.2.13]: https://github.com/marychobbs/haoge-clipboard/releases/tag/v1.2.13
 [1.2.12]: https://github.com/marychobbs/haoge-clipboard/releases/tag/v1.2.12

@@ -8,7 +8,7 @@
 
 把剪贴板里的文字、代码、截图、网页、文件一键存成文件；对标 [PasteEx](https://github.com/huiyadanli/PasteEx) 重写，配现代界面、剪贴板历史和离线 OCR，单文件绿色免安装。
 
-![版本](https://img.shields.io/badge/版本-v1.3.0-blue)
+![版本](https://img.shields.io/badge/版本-v1.3.1-blue)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 ![位数](https://img.shields.io/badge/x64-64--bit-2F6BFF)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
