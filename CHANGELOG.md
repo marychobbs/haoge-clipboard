@@ -2,6 +2,11 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.2] — 2026-12-24
+
+### 🎨 调整
+- 主窗口宽度锁死，鼠标不能左右拖拽改变宽度；高度仍可上下调整。
+
 ## [1.3.1] — 2026-12-20
 
 ### ✨ 新增
