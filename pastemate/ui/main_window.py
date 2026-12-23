@@ -65,8 +65,13 @@ class MainWindow(QMainWindow):
 
         self.setWindowTitle(f"{APP_TITLE} v{APP_VERSION}")
         self.setWindowIcon(app_icon())
-        self.resize(int(self.cfg.get("win_w") or 384), int(self.cfg.get("win_h") or 648))
-        self.setMinimumSize(340, 440)
+        _w = int(self.cfg.get("win_w") or 384)
+        _h = int(self.cfg.get("win_h") or 648)
+        self.resize(_w, _h)
+        # 宽度锁死，禁止鼠标左右拖拽；高度仍可上下调整
+        self.setMinimumWidth(_w)
+        self.setMaximumWidth(_w)
+        self.setMinimumHeight(440)
         self._build_ui()
         self._refresh_list()
         self._update_hotkey_label()
