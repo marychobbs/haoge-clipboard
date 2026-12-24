@@ -68,9 +68,8 @@ class MainWindow(QMainWindow):
         _w = int(self.cfg.get("win_w") or 384)
         _h = int(self.cfg.get("win_h") or 648)
         self.resize(_w, _h)
-        # 宽度锁死，禁止鼠标左右拖拽；高度仍可上下调整
-        self.setMinimumWidth(_w)
-        self.setMaximumWidth(_w)
+        # 横向可自由拖拽调整；最小宽度保证控件不被挤坏，最小高度不变
+        self.setMinimumWidth(320)
         self.setMinimumHeight(440)
         self._build_ui()
         self._refresh_list()

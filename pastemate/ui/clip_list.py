@@ -117,7 +117,8 @@ class ClipCard(QFrame):
         self._press_pos: QPoint | None = None
         self._body_range: tuple[int, int] | None = None
         self.setObjectName("ClipCard")
-        self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
+        # 水平 Expanding 跟随容器宽度：拖宽拖窄都同步，不按内容撑大；垂直固定高度
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
 
         c = theme_mod.palette()
         lay = QVBoxLayout(self)
@@ -129,6 +130,7 @@ class ClipCard(QFrame):
         head.setSpacing(3)
         meta = QLabel(f"{_kind_name(item)} · {_size_name(item)} · {rel_time(item.created)}")
         meta.setObjectName("CardMeta")
+        meta.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         head.addWidget(meta)
         head.addStretch(1)
 
@@ -162,6 +164,8 @@ class ClipCard(QFrame):
             self._body_lbl = QLabel()
             self._body_lbl.setObjectName("CardBody")
             self._body_lbl.setWordWrap(False)
+            # Ignored：标签不参与宽度分配，宽度纯跟随卡片，避免单行长文本把卡片撑大后拖窄收不回
+            self._body_lbl.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
             f = QFont("Microsoft YaHei UI")
             f.setPointSize(9)
             self._body_lbl.setFont(f)
@@ -301,7 +305,7 @@ class ClipList(QScrollArea):
         self._holder = QWidget()
         self._holder.setObjectName("ClipHolder")
         self._lay = QVBoxLayout(self._holder)
-        self._lay.setContentsMargins(0, 0, 0, 0)
+        self._lay.setContentsMargins(0, 0, 8, 0)
         self._lay.setSpacing(6)
         self._lay.addStretch(1)
         self.setWidget(self._holder)

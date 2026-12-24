@@ -1,4 +1,4 @@
-"""离屏自检：主窗口宽度是否被锁死、高度是否仍可调整。"""
+"""离屏自检：主窗口横向可自由拖拽，高度仍受最小高度约束。"""
 import os
 import sys
 import tempfile
@@ -27,18 +27,19 @@ win = MainWindow(cfg, hist)
 print(f"初始: w={win.width()} h={win.height()}")
 print(f"minW={win.minimumWidth()} maxW={win.maximumWidth()} minH={win.minimumHeight()} maxH={win.maximumHeight()}")
 
-# 尝试拉宽
+# 拉宽
 win.resize(600, win.height())
 print(f"试图拉宽到 600 -> 实际 w={win.width()}")
-# 尝试压窄
-win.resize(200, win.height())
-print(f"试图压窄到 200 -> 实际 w={win.width()}")
-# 尝试拉高
+assert win.width() == 600, "拉宽未生效"
+# 压窄到最小宽度附近
+win.resize(300, win.height())
+print(f"试图压窄到 300 -> 实际 w={win.width()}")
+assert win.minimumWidth() == 320, "最小宽度不是 320"
+# 拉高 / 压低
 win.resize(win.width(), 900)
 print(f"试图拉高到 900 -> 实际 h={win.height()}")
-# 尝试压低到最小以下
 win.resize(win.width(), 200)
 print(f"试图压到 h=200 -> 实际 h={win.height()}")
 
-assert win.width() == win.minimumWidth() == win.maximumWidth(), "宽度未锁死"
-print("\nOK: 宽度固定，高度可在最小高度之上调整")
+assert win.maximumWidth() >= 16777215, "宽度仍被最大宽度锁死"
+print("\nOK: 横向可自由调整，高度受最小高度约束")
