@@ -211,6 +211,25 @@ def _create_by_script(lnk: Path, target: str, args: str, workdir: str) -> bool:
         return False
 
 
+def create_desktop_shortcut(cfg, name: str = LNK_NAME) -> tuple[bool, str]:
+    """手动创建/覆盖桌面快捷方式（设置里的按钮调用）。
+
+    返回 (是否成功, 提示信息)；已存在时直接覆盖更新指向。
+    """
+    exe, exe_args = target_exe()
+    if not exe:
+        return False, "未找到程序路径，无法创建快捷方式。"
+    lnk = desktop_dir() / name
+    workdir = str(Path(exe).parent)
+    ok = create(lnk, exe, args=exe_args, workdir=workdir, desc="浩哥剪贴板")
+    if not ok or not lnk.is_file():
+        ok = _create_by_script(lnk, exe, exe_args, workdir) or lnk.is_file()
+    if ok:
+        cfg.set("shortcut_created", True)
+        return True, "桌面快捷方式已创建。"
+    return False, "创建快捷方式失败，请检查桌面写入权限。"
+
+
 def ensure_desktop_shortcut(cfg, name: str = LNK_NAME) -> bool:
     """首次运行建桌面快捷方式；已建过就什么都不做。
 

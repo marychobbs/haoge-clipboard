@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import naming, winshell
+from .. import naming, winshell, shortcut
 from .. import config as config_mod
 from ..config import APP_NAME, APP_VERSION
 
@@ -207,6 +207,16 @@ class SettingsDialog(QDialog):
         start_wrap = QWidget()
         start_wrap.setLayout(start_row)
         form.addRow("开机自动启动", start_wrap)
+
+        sc_row = QHBoxLayout()
+        sc_row.setSpacing(8)
+        self.btn_shortcut = QPushButton("在桌面创建快捷方式")
+        self.btn_shortcut.clicked.connect(self._create_shortcut)
+        sc_row.addWidget(self.btn_shortcut)
+        sc_row.addStretch(1)
+        sc_wrap = QWidget()
+        sc_wrap.setLayout(sc_row)
+        form.addRow("桌面快捷方式", sc_wrap)
 
         v1.addSpacing(16)
         exit_row = QHBoxLayout()
@@ -596,6 +606,13 @@ class SettingsDialog(QDialog):
         else:
             QMessageBox.warning(self, "失败", "写入右键菜单失败，请检查系统权限。")
         self._refresh_integration_buttons()
+
+    def _create_shortcut(self) -> None:
+        ok, msg = shortcut.create_desktop_shortcut(self.cfg)
+        if ok:
+            QMessageBox.information(self, "桌面快捷方式", msg)
+        else:
+            QMessageBox.warning(self, "桌面快捷方式", msg)
 
     def _toggle_autostart(self) -> None:
         if winshell.is_autostart():
